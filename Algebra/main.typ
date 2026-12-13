@@ -1,34 +1,26 @@
 //PACCHEETTI
 #import "@preview/i-figured:0.2.4"
 #import "@preview/great-theorems:0.1.2": *
-#import "@preview/rich-counters:0.2.1": *
+#import "@preview/rich-counters:0.2.2": *
+//#import "@preview/bookly:5.3.0" : *
 #import "@preview/physica:0.9.8": *
-#import "Capitoli/template.typ": *
-#import "Capitoli/variabili.typ": *
+#import "Settings/template.typ": *
 
-//set
-#set page(paper: "a4")
+//SET 
 
-#set heading(numbering: "1.1.1")
 
-#set align(left)
-
-//SHOW
+//SHOW 
 #show link: text.with(fill: blue)
 #show ref: text.with(fill: blue.darken(50%))
 
 #show math.equation: i-figured.show-equation.with(only-labeled: true)
 #show heading: i-figured.reset-counters
-
 #show: great-theorems-init 
-
-//INIZIO DEL TESTO 
-
 
 //PRIMA PAGINA  
 
 #align(center + horizon)[
-  #text(size: 31pt, weight: "bold" )[Algebra I]
+  #text(size: 31pt, weight: "bold" )[Alegbra I]
   #v(1cm)
   #text(size: 18pt, style: "italic")[Fabio Colletti]
   #v(0.5cm)
@@ -47,6 +39,7 @@
   )
 ]
 #pagebreak(weak : true)
+
 
 //INDICE 
 #outline(
@@ -70,20 +63,32 @@ Queste note sono appunti presi per scopo di studio personale.\ In particolare se
 
 //TESTO
 
-#include "Capitoli/Intro_Gruppi.typ"
+#page(
+  align(
+    center,
+    text(
+      size: 63pt,
+      weight: "bold",
+    )[Gruppi]
+  ),
+)
+
+#include "Gruppi/Capitoli/Intro_Gruppi.typ"
 #pagebreak(weak : true)
 
-#include "Capitoli/Omomorfismi.typ"
+#include "Gruppi/Capitoli/Omomorfismi.typ"
 #pagebreak(weak:true)
 
-#include "Capitoli/Gruppo_Quoziente.typ"
+#include "Gruppi/Capitoli/Gruppo_Quoziente.typ"
 #pagebreak(weak:true)
 
-#include "Capitoli/Isomorfismi.typ"
+#include "Gruppi/Capitoli/Isomorfismi.typ"
 #pagebreak(weak : true)
 
-#include "Capitoli/Classificazione_Gruppi.typ"
+#include "Gruppi/Capitoli/Classificazione_Gruppi.typ"
 #pagebreak(weak : true)
 
-#include "Capitoli/Prodotto_Diretto.typ"
+#include "Gruppi/Capitoli/Prodotto_Diretto.typ"
 #pagebreak(weak : true)
+
+

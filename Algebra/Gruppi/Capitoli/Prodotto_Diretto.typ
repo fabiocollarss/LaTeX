@@ -288,6 +288,116 @@
 
 ]
 
+#pagebreak(weak : true)
+
 = Prodotto Semidiretto 
 
+#def(title : "Prodotto Semidiretto")[
+  Siano dati due gruppi $(N,compose) "e" (H,dot)$. Sia inoltre 
+
+  $ phi.alt: H arrow.long "Aut"(N) wide h aa phi.alt_h $
+
+  Un omomorfismo di gruppi.\
+  Il loro prodotto semidiretto tramite $phi.alt$ è l'insieme $N times H$ dotato dell'operazione definita da 
+
+  $ (n_1,h_1) circle.tiny.filled (n_2,h_2) :eq (n_1 compose phi.alt_h_1 (n_2), h_1 dot h_2)  $
+
+*Notazione:* La notazione del prodotto semidiretto di $N times H$ tramite $phi.alt$ è: *$N times.r_phi.alt H$*.
+]
+
+#oss[
+  Se $phi.alt : H aa "Aut"(N), quad phi.alt(h) :eq phi.alt_h in "Aut"(N)$ è l'automorfismo che va nell'identità $"Id"_(N)$ per ogni $h in H$, allora 
+  
+  $ N times.r_phi.alt H eq N times H $
+]
+
+#prop[\
+  Siano dati due gruppi $(N, compose), (H, dot)$ due gruppi. Sia $phi.alt : G_2 arrow.long "Aut"(G_1)$
+
+  Allora il prodotto semidiretto $N times.r_phi.alt H$ è un gruppo.
+]
+#proof[\
+  Dimostro la definizione di gruppo.\
+  - L'elemento neutro è $(e_N, e_H)$. 
+  - L'inverso di $(n,h)$ è dato da $(phi.alt_(h^(-1))(n^(-1)),h^(-1))$
+  - L'associatività è lasciata per esercizio,
+]
+
+#xpl[
+  #text(fill: red, [da fare!])
+]
+
+#pagebreak()
+
+#def(title : "Sottogruppo caratteristico")[
+  Sia $(G, compose)$ un gruppo. Un sottogruppo $N lt.eq G$ si dice *caratteristico* se $phi(N) eq N$ per ogni $phi in "Aut"(G)$
+]
+
+#ex[\
+  Considero 2 gruppi $N,H$ e $phi.alt : H arrow.long "Aut"(N)$. Dimostrare che
+
+  + $abs(N times.r_phi.alt H) eq abs(N)abs(H)$
+
+  + $N times.r_phi.alt H$ è abeliano se e solo se $N,H$ sono entrambi abeliani e $phi_h eq id_N "per ogni" h in H$
+
+  + Sia $tilde(H) lt.eq H, tilde(N) lt.eq N$ un sottogruppo caratteristico. Allora 
+
+    $ tilde(N) times.r_phi.alt tilde(H) :eq {(n,h) in N times.r_phi.alt H | n in tilde(N), h in tilde(H)} lt.eq N times.r_phi.alt H $
+]
+#proof[\
+  +
+
+  +
+
+  +
+]
+
+#def(title : "Prodotto semidiretto interno")[
+  Sia $G$ un gruppo e $N,H lt.eq G$. Allora $G$ si dice prodotto semidiretto interno di $N "e" H$ se
+
+  + $N subn G$
+
+  + $N inter H eq {e}$
+
+  + $N H eq G$
+]
+
+#pagebreak()
+
+#theo()[\
+  Sia $G$ un gruppo. Allora
+
+  + Se $G$ è prodotto semidiretto interno di due suoi sottogruppi $n "e" H$, allora esiste un omomorfismo $phi.alt : H arrow.long "Aut"(N) "tale che" G tilde.equiv N times.r_phi.alt H$.
+  
+  + Se $H tilde.equiv N times.r_phi.alt H$ è prodotto semidiretto di due gruppi $N "e" H$ tramite un omomorfismo $phi.alt : H arrow.long "Aut"(N)$, allora esistono due sottogruppi $tilde(N), tilde(H) lt.eq G$, con $tilde(N) tilde.equiv N "e" tilde(H) tilde.equiv H$ tali che $G$ sia il prodotto semidietto interno di $tilde(N) "e" tilde(H)$.
+]
+#proof[\
+  + Dal momento che $N subn G$. Eè possibile definire un omomorfismo  
+
+    $ phi.alt : H arrow.long "Aut"(G) wide h arrow.bar.long phi.alt_h wide phi.alt_h (n):eq h n h^(-1) space forall n in N $
+
+    Considero ora 
+
+    $ psi : N times.r_phi.alt H arrow.long G quad "data da" quad psi(n,h) eq n h $
+
+    Osservo che $psi$ è suriettiva, poiché $N H eq G$, ed inoltre $psi$ è iniettiva poiché 
+
+    $ n_1 h_1 eq n_2 h_2 Aa h_1 h_2^(-1) eq n_1^(-1)n_2 arrow.double.long^(H inter K eq {e}) (n_1,h_1) eq (n_2,h_2) $
+
+  + Supponiamo ora che esista un isomorfismo di gruppi $psi : N times.r_phi.alt H aa G$. Definisco ora 
+
+    $ tilde(N) :eq psi(N times.r_phi.alt {e_H}) quad "e" quad tilde(H) :eq psi({e_N} times.r_phi.alt H) $
+
+    Osservo che 
+    - $tilde(N) subn G "e" H lt.eq G$
+    - le opportune restrizioni di $psi$ forniscono gli isomorfismi 
+    - $tilde(N) inter tilde(H) eq psi(N times.r_phi.alt {e_H})inter psi({e_N}times.r_phi.alt H) eq psi (N times.r_phi.alt {e_h} inter {e_N} times.r_phi.alt H) eq psi({e_N, e_H}) eq {e} $
+    - $tilde(N) tilde(H) eq phi (N times H) eq G$
+
+  Dunque $G$ è prodotto semidiretto interno dei suoi sottogruppi $tilde(H) "e" tilde(K)$.
+]
+
+#pagebreak()
+
+#text(fill : red, [Scrivere esempi!])
 
